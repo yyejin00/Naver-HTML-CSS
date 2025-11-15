@@ -1,0 +1,43 @@
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" type="image/x-icon" />
+    <title>NAVER</title>
+    <style>
+      #parent {
+        text-align: left;
+        display: inline-flex;
+        height: 50px;
+        width: 300px;
+        background-color: cadetblue;
+      }
+      #child,
+      #childd {
+        width: 30px;
+        height: 29px;
+
+        background-color: blue;
+        flex: 1;
+      }
+      #childd {
+        background-color: rgb(193, 193, 232);
+      }
+      #childdd {
+        width: 30px;
+        height: 29px;
+        flex: 1;
+        background-color: rgb(158, 158, 195);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="parent">
+      <div id="child"></div>
+      <div id="childd"></div>
+      <div id="childdd">
+        <button></button>
+      </div>
+    </div>
+  </body>
+</html>

@@ -70,13 +70,19 @@
         --color_dic_rgb: 3, 31, 95;
         --color_shop: #9858f5;
         --color_shop_rgb: 152, 88, 245;
+        --color-primary-foreground-decorative: #03c75a;
+        --color-neutral-background-default: #ffffff;
       }
       * {
         box-sizing: border-box; /*padding과 border 넓이까지 합한 형태*/
       }
       html,
       body {
-        width: 1382.55px; /*화면이랑 비율도 같고 같은 컴으로 보는 건데 왜 아이콘 위치 차이가 했더니 기본 크기가 달랐던거임.*/
+        width: 1366.55px; /*화면이랑 비율도 같고 같은 컴으로 보는 건데 왜 아이콘 위치 차이가 했더니 기본 크기가 달랐던거임.*/
+      }
+      html,
+      body,
+      form {
         margin: 0;
         padding: 0;
       }
@@ -91,6 +97,7 @@
       #header {
         text-align: left;
         position: relative;
+        height: 52px;
       }
       #header-hamburger,
       #header-naverpay,
@@ -194,23 +201,162 @@
             <div></div>
           </button>
           <button id="header-naverpay">
-            <span class="blind">확장 영역</span>
+            <span class="blind">네이버페이</span>
             <div></div>
           </button>
           <button id="header-navertalk">
-            <span class="blind">확장 영역</span>
+            <span class="blind">네이버톡</span>
             <div></div>
           </button>
           <button id="header-notice">
-            <span class="blind">확장 영역</span>
+            <span class="blind">네이버 알림</span>
             <div></div>
           </button>
           <button id="header-shoppingcart">
-            <span class="blind">확장 영역</span>
+            <span class="blind">쇼핑바구니</span>
             <div></div>
           </button>
         </div>
-        <div id="search"></div>
+        <style>
+          #search > form {
+            display: inline-flex;
+            width: 707.46px;
+            height: 59.45px;
+            border: 1px solid var(--color-primary-foreground-decorative);
+            border-radius: 33px;
+            background-color: var(--color-neutral-background-default);
+            text-align: left;
+          }
+
+          #search > form:hover {
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.12);
+          }
+          #search-svg {
+            display: inline-block;
+            width: 67px;
+            height: 100%;
+            padding: 17px 16px 17px 27px;
+          }
+          #search-svg svg {
+            width: 24px;
+            height: 24px;
+            fill: var(--color-primary-foreground-decorative);
+          }
+          #search-input {
+            display: inline-block;
+            width: 480px;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0);
+            padding: 17px 0;
+            border: none;
+            font-size: 1.4rem;
+            outline-style: none;
+          }
+          #search-input::placeholder {
+            color: var(--color-neutral-background-default);
+          }
+          #search-input:focus::placeholder {
+            color: #dedede;
+          }
+          #search-right {
+            display: inline-block;
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+            align-items: stretch;
+          }
+          #search-keyboard,
+          #search-recent,
+          #search-button {
+            border: none;
+            cursor: pointer;
+            background-color: transparent;
+          }
+
+          #search-keyboard::before {
+            content: "";
+            display: block;
+            background-image: url(./sp_main.6db95b5a.png);
+            background-size: 468px 457px;
+            background-position: -273px -279px;
+            background-repeat: no-repeat;
+            width: 24px;
+            height: 14px;
+            vertical-align: baseline;
+          }
+          #search-keyboard:hover::before {
+            filter: brightness(0.7);
+          }
+          #search-recent::before {
+            content: "";
+            display: block;
+            background-image: url(./sp_main.6db95b5a.png);
+            background-size: 468px 457px;
+            background-position: -457px -411px;
+            background-repeat: no-repeat;
+            width: 10px;
+            height: 6px;
+          }
+          #search-button::before {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 17px 27px 16px 10px;
+            cursor: pointer;
+          }
+          #search-button {
+            padding: 17px 27px 16px 10px;
+          }
+          #search-btn {
+            width: 25px;
+            height: 25px;
+            display: block;
+          }
+        </style>
+        <div id="search">
+          <form action="">
+            <a id="search-svg" href="#">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M16.273 12.845 7.376 0H0v24h7.727V11.155L16.624 24H24V0h-7.727v12.845z"
+                ></path>
+              </svg> </a
+            ><label for="serach-input" class="blind">검색어 입력</label
+            ><input
+              id="search-input"
+              type="text"
+              placeholder="검색어를 입력해 주세요."
+            />
+            <div id="search-right">
+              <button href="#" id="search-keyboard">
+                <span class="blind">입력도구</span>
+              </button>
+              <button href="#" id="search-recent">
+                <span class="blind">자동완성/최근검색어펼치기</span>
+              </button>
+              <button id="search-button">
+                <svg
+                  id="search-btn"
+                  viewBox="0 0 50 50"
+                  xmlns="http://www.w3.org/2000/svg"
+                  style="fill: #03c75a"
+                >
+                  <path
+                    d="M22.13.5c11.378 0 20.632 9.256 20.632 20.63 0 4.699-1.566 9.155-4.439 12.782l10.164 10.165a2.41 2.41 0 0 1-1.706 4.115 2.412 2.412 0 0 1-1.706-.705L33.31 35.719a2.41 2.41 0 0 1 0-3.41 15.71 15.71 0 0 0 4.628-11.178c0-8.718-7.09-15.808-15.807-15.808-8.718 0-15.808 7.09-15.808 15.808 0 7.15 4.817 13.43 11.714 15.273a2.41 2.41 0 0 1 1.705 2.954 2.41 2.41 0 0 1-2.95 1.705C7.788 38.658 1.5 30.46 1.5 21.131 1.5 9.756 10.756.5 22.13.5zm4.716 34.746a3.483 3.483 0 1 1 0 6.966 3.483 3.483 0 0 1 0-6.966z"
+                  ></path>
+                </svg>
+                <div><span class="blind">검색</span></div>
+              </button>
+            </div>
+          </form>
+
+          <div id=""></div>
+          <div></div>
+        </div>
         <div id="navi"></div>
         <div id="main"></div>
       </div>
