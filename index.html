@@ -78,7 +78,7 @@
       }
       html,
       body {
-        width: 1366.55px; /*화면이랑 비율도 같고 같은 컴으로 보는 건데 왜 아이콘 위치 차이가 했더니 기본 크기가 달랐던거임.*/
+        width: 1357.09px; /*화면이랑 비율도 같고 같은 컴으로 보는 건데 왜 아이콘 위치 차이가 했더니 기본 크기가 달랐던거임.*/
       }
       html,
       body,
@@ -91,7 +91,9 @@
       }
       #wrap-center {
         width: 1280px;
-        background-color: aqua;
+        height: 200px;
+
+        background-color: var(--color-neutral-background-default);
         display: inline-block;
       }
       #header {
@@ -312,6 +314,33 @@
             height: 25px;
             display: block;
           }
+          #navi {
+            width: 676px;
+            height: 68px;
+            background-color: #03c75a;
+          }
+          #menu {
+            position: relative;
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+          }
+          #menu-list {
+            list-style-type: none;
+            width: 64px;
+            flex: 1;
+            height: 68px;
+          }
+
+          #menu-list > a > svg {
+            width: 40px;
+            height: 40px;
+          }
+          #menu-list > a > p {
+            width: 64px;
+            height: 20px;
+            margin: 0px;
+          }
         </style>
         <div id="search">
           <form action="">
@@ -357,7 +386,76 @@
           <div id=""></div>
           <div></div>
         </div>
-        <div id="navi"></div>
+        <div id="navi">
+          <memu id="menu">
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>메일</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>카페</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>블로그</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>스토어</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>뉴스</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>증권</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>부동산</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>지도</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>웹툰</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>지지직</p></a
+              >
+            </li>
+            <li id="menu-list">
+              <a
+                ><svg></svg>
+                <p>...</p></a
+              >
+            </li>
+          </memu>
+        </div>
         <div id="main"></div>
       </div>
     </div>
